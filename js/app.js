@@ -1,5 +1,5 @@
 /* ============================================================
-   Jacksfield — Router + App shell
+   Jackgen — Router + App shell
    Hash routing: #/landing (public) · #/app/<page> (shell)
    ============================================================ */
 
@@ -93,7 +93,7 @@ function shellHtml(page, current) {
       <header class="topbar">
         <button class="btn btn-icon btn-ghost menu-toggle js-burger">${icon('menu')}</button>
         <div class="crumbs">
-          <a href="#/app/dashboard">Jacksfield</a>${icon('chevronRight')}<span style="color:var(--text-primary)">${Pages[ROUTES[current]].title || ''}</span>
+          <a href="#/app/dashboard">Jackgen</a>${icon('chevronRight')}<span style="color:var(--text-primary)">${Pages[ROUTES[current]].title || ''}</span>
         </div>
         <span style="flex:1"></span>
         <button class="search-trigger js-search-trigger">${icon('search')}<span>Search anything…</span><span class="kbd">Ctrl K</span></button>
@@ -132,7 +132,7 @@ function route() {
     wireShell(root);
   }
   window.scrollTo(0, 0);
-  document.title = (page.title ? page.title + ' · ' : '') + 'Jacksfield';
+  document.title = (page.title ? page.title + ' · ' : '') + 'Jackgen';
 }
 
 function wireShell(root) {

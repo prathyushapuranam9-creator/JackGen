@@ -1,5 +1,5 @@
 /* ============================================================
-   Jacksfield — Pages
+   Jackgen — Pages
    Each page: { render() -> html, mount(root) -> wire events }
    ============================================================ */
 
@@ -150,7 +150,7 @@ Pages.landing = {
     <section class="hero page">
       <span class="badge badge-purple">${icon('zap')} Introducing JG Motion v2.0 — camera control is here</span>
       <h1 class="display">Create anything.<br><span class="grad-text">One AI workspace.</span></h1>
-      <p class="lede">Jacksfield turns a single prompt into images, films, music, documents and websites — with studio-grade control and a library that keeps your whole team in sync.</p>
+      <p class="lede">Jackgen turns a single prompt into images, films, music, documents and websites — with studio-grade control and a library that keeps your whole team in sync.</p>
       <div class="row" style="justify-content:center;gap:12px;flex-wrap:wrap">
         <a class="btn btn-primary btn-lg" href="#/register">Start creating free ${icon('arrowRight')}</a>
         <a class="btn btn-outline btn-lg" href="#/login">${icon('play')} Watch it work</a>
@@ -194,13 +194,13 @@ Pages.landing = {
     <section class="section center">
       <div class="card" style="padding:clamp(32px,6vw,64px);background:linear-gradient(135deg,rgba(79,70,229,.16),rgba(236,72,153,.1)),var(--surface)">
         <h2 style="font-size:clamp(24px,3.5vw,34px)">Your next big idea is one prompt away.</h2>
-        <p class="text-2 mt-2 mb-5">Join 240,000+ creators shipping with Jacksfield.</p>
+        <p class="text-2 mt-2 mb-5">Join 240,000+ creators shipping with Jackgen.</p>
         <a class="btn btn-primary btn-lg" href="#/register">Create your account ${icon('arrowRight')}</a>
       </div>
     </section>
 
     <footer class="land-footer">
-      <div class="col" style="gap:10px">${LOGO}<span>The AI creative ecosystem.<br>© 2026 Jacksfield Inc.</span></div>
+      <div class="col" style="gap:10px">${LOGO}<span>The AI creative ecosystem.<br>© 2026 Jackgen Inc.</span></div>
       <div class="row" style="gap:48px;align-items:flex-start;flex-wrap:wrap">
         <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Product</b><a href="#l-features">Features</a><a href="#/app/models">Models</a><a href="#/app/templates">Templates</a></div>
         <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Company</b><a href="#/app/community">Community</a><a href="#/app/help">Help Center</a><a href="#/landing">About</a></div>
@@ -236,7 +236,7 @@ Pages.login = {
     </form>
     <hr class="divider">
     <button class="btn btn-outline btn-block js-demo">${icon('zap')} Explore the live demo</button>
-    <p class="center small muted mt-4">New to Jacksfield? <a class="link" href="#/register">Create an account</a></p>`),
+    <p class="center small muted mt-4">New to Jackgen? <a class="link" href="#/register">Create an account</a></p>`),
   mount(root) {
     $('.js-form', root).addEventListener('submit', e => {
       e.preventDefault();
@@ -368,7 +368,7 @@ Pages.onboarding = {
     const picks = { roles: new Set(), goal: null };
     const steps = [
       () => `
-        <h2 class="h2 center mb-2">Welcome to Jacksfield 👋</h2>
+        <h2 class="h2 center mb-2">Welcome to Jackgen 👋</h2>
         <p class="muted small center" style="margin-bottom:24px">Let's set up your workspace in under a minute.</p>
         <div class="field"><label>What should we call you?</label><input class="input js-name" placeholder="Jordan Reyes" value="Jordan Reyes"></div>
         <div class="field"><label>Workspace name</label><input class="input" placeholder="Jordan's Studio" value="Reyes Studio"></div>
@@ -407,7 +407,7 @@ Pages.onboarding = {
       const fin = $('.js-finish', host);
       if (fin) fin.addEventListener('click', () => {
         State.authed = true; State.onboarded = true; State.save();
-        toast('Workspace ready', 'Welcome to Jacksfield, Jordan.');
+        toast('Workspace ready', 'Welcome to Jackgen, Jordan.');
         navigate('#/app/dashboard');
       });
     }
@@ -555,7 +555,7 @@ Pages.workspace = {
     <div class="center" style="max-width:760px;margin:6vh auto 0">
       <span class="badge badge-indigo mb-4">${icon('sparkles')} Universal prompt</span>
       <h1 style="font-size:clamp(28px,4.5vw,44px);letter-spacing:-.03em;margin:14px 0 10px">What will you create today?</h1>
-      <p class="text-2 mb-5">Describe anything — Jacksfield routes it to the right studio and model.</p>
+      <p class="text-2 mb-5">Describe anything — Jackgen routes it to the right studio and model.</p>
       <div class="glass" style="padding:14px;text-align:left">
         <textarea class="textarea js-uni" style="background:transparent;border:none;box-shadow:none;min-height:76px" placeholder="e.g. A 15-second product teaser for a smart lamp, warm dusk light, slow orbit camera…"></textarea>
         <div class="row-between wrap" style="padding-top:10px;border-top:1px solid var(--border-soft)">
@@ -1024,7 +1024,7 @@ Pages.models = {
 Pages.community = {
   title: 'Community',
   render: () => `
-    ${pageHead('Community', 'What creators are making with Jacksfield right now.',
+    ${pageHead('Community', 'What creators are making with Jackgen right now.',
       `<div class="seg"><button class="active">Trending</button><button>Newest</button><button>Following</button></div>
        <button class="btn btn-primary js-share">${icon('upload')} Share your work</button>`)}
     <div class="grid grid-3 stagger">
@@ -1257,7 +1257,7 @@ Pages.settings = {
         </div>`,
       'API keys': () => `
         <div class="card">
-          <div class="row-between mb-4"><div><h3 class="h3">API keys</h3><p class="muted small mt-2">Programmatic access for the Jacksfield API (Studio plan).</p></div>
+          <div class="row-between mb-4"><div><h3 class="h3">API keys</h3><p class="muted small mt-2">Programmatic access for the Jackgen API (Studio plan).</p></div>
           <button class="btn btn-primary btn-sm js-newkey">${icon('plus')} New key</button></div>
           <div class="table-wrap">
             <table><thead><tr><th>Name</th><th>Key</th><th>Created</th><th></th></tr></thead>

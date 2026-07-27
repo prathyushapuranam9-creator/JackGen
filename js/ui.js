@@ -1,5 +1,5 @@
 /* ============================================================
-   Jacksfield — UI library
+   Jackgen — UI library
    Icons · DOM helpers · toasts · modals · drawers · menus ·
    command palette · charts (SVG, hover tooltips)
    ============================================================ */

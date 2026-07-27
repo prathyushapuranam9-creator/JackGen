@@ -1,4 +1,4 @@
-# Jacksfield — UI Demo
+# Jackgen — UI Demo
 
 A premium AI creative platform UI demo built from `JACK_GEN_Award_Winning_UI_Design_Prompt.md`.
 Zero dependencies, no build step — plain HTML/CSS/JS with hash routing.

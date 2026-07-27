@@ -1,5 +1,5 @@
 /* ============================================================
-   Jacksfield — Mock data layer
+   Jackgen — Mock data layer
    Realistic data for the demo; swap for a real API later.
    ============================================================ */
 
@@ -46,14 +46,14 @@ const DB = {
   ],
 
   templates: [
-    { id:'t1', name:'Product Launch Kit',     cat:'Marketing',    by:'Jacksfield Studio', uses:'12.4k', pro:false, seed:3,  img:'assets/tpl-b.jpg' },
+    { id:'t1', name:'Product Launch Kit',     cat:'Marketing',    by:'Jackgen Studio', uses:'12.4k', pro:false, seed:3,  img:'assets/tpl-b.jpg' },
     { id:'t2', name:'Cinematic Teaser',       cat:'Video',        by:'Nova Labs',       uses:'8.1k',  pro:true,  seed:4,  img:'assets/tpl-a.jpg' },
     { id:'t3', name:'SaaS Pitch Deck',        cat:'Presentation', by:'Deckcraft',       uses:'21.7k', pro:false, seed:11, img:'assets/tpl-c.jpg' },
     { id:'t4', name:'Podcast Identity Pack',  cat:'Audio',        by:'Waveform Co',     uses:'5.3k',  pro:true,  seed:2,  img:'assets/tpl-h.jpg' },
-    { id:'t5', name:'Social Story Bundle',    cat:'Marketing',    by:'Jacksfield Studio', uses:'32.9k', pro:false, seed:1,  img:'assets/tpl-e.jpg' },
+    { id:'t5', name:'Social Story Bundle',    cat:'Marketing',    by:'Jackgen Studio', uses:'32.9k', pro:false, seed:1,  img:'assets/tpl-e.jpg' },
     { id:'t6', name:'3D Gradient Posters',    cat:'Images',       by:'Prism Studio',    uses:'9.8k',  pro:true,  seed:0,  img:'assets/tpl-f.jpg' },
     { id:'t7', name:'Landing Page Starter',   cat:'Web',          by:'Framecraft',      uses:'14.2k', pro:false, seed:10, img:'assets/tpl-g.jpg' },
-    { id:'t8', name:'Brand Guidelines Doc',   cat:'Documents',    by:'Jacksfield Studio', uses:'7.6k',  pro:true,  seed:8,  img:'assets/tpl-d.jpg' },
+    { id:'t8', name:'Brand Guidelines Doc',   cat:'Documents',    by:'Jackgen Studio', uses:'7.6k',  pro:true,  seed:8,  img:'assets/tpl-d.jpg' },
   ],
 
   /* AI model connectors — routed by the JACK AI Director.
@@ -174,7 +174,7 @@ const DB = {
   faqs: [
     { q:'What are generation credits?', a:'Every generation consumes credits based on the model and output settings — an image costs 2–8 credits, a video 40–120, an audio track 10–30. Credits reset at the start of each billing cycle and unused Pro credits roll over for one month.' },
     { q:'Can I use generated assets commercially?', a:'Yes — on Pro and Studio plans every asset you generate ships with a full commercial license. Starter-plan assets are licensed for personal and non-commercial use.' },
-    { q:'Which models power Jacksfield?', a:'Jacksfield runs its own family of foundation models — JG Vision for images, JG Motion for video, JG Voice and JG Compose for audio, JG Draft for writing, and JG Code for development. You can pick a model per generation in any studio.' },
+    { q:'Which models power Jackgen?', a:'Jackgen runs its own family of foundation models — JG Vision for images, JG Motion for video, JG Voice and JG Compose for audio, JG Draft for writing, and JG Code for development. You can pick a model per generation in any studio.' },
     { q:'How do team workspaces work?', a:'Studio plans include shared workspaces with roles (owner, editor, viewer), shared asset libraries, and real-time commenting. Invite teammates from Settings → Members.' },
     { q:'Can I cancel anytime?', a:'Yes. Downgrades take effect at the end of the current billing cycle and you keep access to everything you have generated.' },
   ],
@@ -210,7 +210,7 @@ const DB = {
   ],
 
   chatSeed: [
-    { role:'ai', text:'Hey Jordan — I\'m your Jacksfield assistant. I can draft prompts, plan campaigns, summarize feedback, or kick off generations in any studio. What are we making today?' },
+    { role:'ai', text:'Hey Jordan — I\'m your Jackgen assistant. I can draft prompts, plan campaigns, summarize feedback, or kick off generations in any studio. What are we making today?' },
   ],
 
   chatReplies: [
