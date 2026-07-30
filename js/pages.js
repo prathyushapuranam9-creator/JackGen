@@ -121,8 +121,96 @@ Pages.splash = {
 };
 
 /* ============================================================
-   2 · LANDING
+   2 · LANDING — Immersive AI Command Center experience
    ============================================================ */
+const LAND_TINTS = { cyan: ['rgba(6,182,212,.14)', '#67e8f9'], purple: ['rgba(139,92,246,.14)', '#c4b5fd'], pink: ['rgba(236,72,153,.12)', '#f9a8d4'], indigo: ['rgba(79,70,229,.14)', '#a5b4fc'] };
+
+const REASON_STEPS = [
+  ['sparkles', 'Understand'], ['layout', 'Plan'], ['chat', 'Reason'], ['grid', 'Compose'],
+  ['wand', 'Light'], ['image', 'Render'], ['film', 'Video'], ['upload', 'Export'],
+];
+
+const CC_PROMPTS = [
+  'A chrome falcon soaring through a neon canyon at dusk, cinematic lighting, 8K',
+  'Minimalist perfume bottle on wet marble, studio softbox — product shot',
+  'Aerial drone push through fog over a glass skyscraper at sunrise',
+  '10s brand teaser, camera orbiting a floating logo, deep bass swell',
+];
+
+const TREND_MODELS = [
+  { name: 'FLUX.2 Pro / Kontext', by: 'Black Forest Labs', cat: 'Image', tint: 'cyan', trending: true, score: 97, speed: 88, quality: 98, cost: 74,
+    caps: ['Native 4K', 'Precise edits', 'Style lock'], prompt: 'Vintage keys — editorial still life, softbox light', media: ['img', 'assets/showcase-1.jpg'] },
+  { name: 'Veo 3.1', by: 'Google DeepMind', cat: 'Video', tint: 'purple', trending: true, score: 95, speed: 76, quality: 96, cost: 61,
+    caps: ['Camera control', 'Native audio', '1080p export'], prompt: 'Deep sea motion loop, bioluminescent particles', media: ['video', 'assets/showcase-loop.mp4'] },
+  { name: 'Seedream 5.0 Pro', by: 'ByteDance', cat: 'Image', tint: 'pink', trending: false, score: 93, speed: 91, quality: 94, cost: 82,
+    caps: ['Golden-hour realism', 'Fast draft mode'], prompt: 'Golden hour drive — editorial automotive', media: ['img', 'assets/showcase-2.jpg'] },
+  { name: 'Claude Sonnet 5', by: 'Anthropic', cat: 'Reasoning', tint: 'indigo', trending: true, score: 96, speed: 82, quality: 97, cost: 70,
+    caps: ['Long context', 'Prompt planning', 'Agentic'], prompt: 'Plan a 6-shot brand launch storyboard', media: ['img', 'assets/studio-1.jpg'] },
+  { name: 'Kling 3.0 Omni', by: 'Kuaishou', cat: 'Video', tint: 'purple', trending: false, score: 90, speed: 80, quality: 91, cost: 85,
+    caps: ['Multi-shot', 'Lip sync'], prompt: 'Cinematic launch teaser, orbiting camera', media: ['video', 'assets/video-2.mp4'] },
+  { name: 'ElevenLabs v3', by: 'ElevenLabs', cat: 'Audio', tint: 'cyan', trending: false, score: 94, speed: 95, quality: 93, cost: 88,
+    caps: ['40+ languages', 'Voice cloning'], prompt: 'Warm narrator VO — podcast intro', media: ['img', 'assets/studio-4.jpg'] },
+];
+
+const PIPELINE_STAGES = [
+  ['edit', 'Prompt', 'Describe the outcome — style, mood, format — in plain language.'],
+  ['layout', 'Planning', 'The JACK AI Director breaks the brief into shots, assets and the best-fit models.'],
+  ['chat', 'Reasoning', 'Composition, lighting and narrative logic are worked out before a single pixel renders.'],
+  ['image', 'Image Gen', 'Stills render in parallel across multiple frontier image models.'],
+  ['film', 'Video Gen', 'Approved stills are animated with camera moves and consistent motion.'],
+  ['wand', 'Upscale & Edit', '4K upscaling, inpainting and color grading refine every frame.'],
+  ['mic', 'Voice & Music', 'Narration, dialogue and a scored soundtrack are added automatically.'],
+  ['upload', 'Publish', 'Export straight to your library, site or ad platform.'],
+];
+
+const LAND_METRICS = [
+  { label: 'Images generated', value: 482600000 },
+  { label: 'Videos created', value: 38400000 },
+  { label: 'Countries active', value: 172 },
+  { label: 'Frontier models', value: 46 },
+  { label: 'Daily creators', value: 240000 },
+  { label: 'Platform uptime', value: 99.98, decimals: 2, suffix: '%' },
+];
+
+const FEED_ITEMS = [
+  ['img', 'assets/studio-1.jpg', 'Reef nebula — orbital shot', 'FLUX.2 Pro · 4K'],
+  ['img', 'assets/tpl-a.jpg', 'Cinematic teaser key art', 'Ideogram 4.0 · Poster'],
+  ['video', 'assets/video-1.mp4', 'Deep sea drift — 1080p loop', 'Veo 3.1 · 10s'],
+  ['img', 'assets/studio-2.jpg', 'Fjord overlook — matte study', 'Seedream 5.0 Pro'],
+  ['img', 'assets/tpl-f.jpg', '3D gradient poster series', 'Recraft V4.1'],
+  ['img', 'assets/studio-3.jpg', 'Emerald falls concept', 'GPT Image 2'],
+  ['video', 'assets/video-2.mp4', 'Brand launch teaser', 'Kling 3.0 Omni'],
+  ['img', 'assets/tpl-c.jpg', 'SaaS pitch deck cover', 'Claude Sonnet 5'],
+];
+
+const ENTERPRISE_FEATURES = [
+  ['shield', 'Private AI & VPC'], ['lock', 'SSO & role management'], ['layers', 'Fine-tuning & RAG'],
+  ['cpu', 'Elastic GPU scaling'], ['fileText', 'Full audit logs'], ['check', 'SOC 2 Type II'],
+  ['globe', 'GDPR & data residency'], ['heart', 'HIPAA-ready workflows'],
+];
+
+const GPU_NODES = [
+  { x: 7, y: 50, ico: 'send', label: 'Prompt Gateway', sub: 'API in' },
+  { x: 30, y: 18, ico: 'cpu', label: 'GPU Cluster A', sub: '2,048 × H200' },
+  { x: 30, y: 82, ico: 'cpu', label: 'GPU Cluster B', sub: '1,536 × H200' },
+  { x: 53, y: 50, ico: 'sparkles', label: 'Inference Router', sub: 'Model orchestration' },
+  { x: 76, y: 18, ico: 'clock', label: 'Render Queue', sub: 'Avg wait 6s' },
+  { x: 76, y: 82, ico: 'layers', label: 'Asset Storage', sub: 'Multi-region' },
+  { x: 95, y: 50, ico: 'download', label: 'Your Output', sub: 'Streamed to you' },
+];
+const GPU_LINKS = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6]];
+
+const HOTSPOTS = [{ x: 18, y: 38 }, { x: 30, y: 64 }, { x: 47, y: 28 }, { x: 52, y: 58 }, { x: 68, y: 38 }, { x: 80, y: 62 }, { x: 90, y: 30 }];
+const COUNTRIES = ['🇺🇸 United States', '🇬🇧 United Kingdom', '🇮🇳 India', '🇯🇵 Japan', '🇩🇪 Germany', '🇧🇷 Brazil', '🇦🇺 Australia', '🇰🇷 South Korea', '🇫🇷 France', '🇨🇦 Canada', '🇸🇬 Singapore', '🇦🇪 UAE'];
+
+function abbrNum(n, decimals) {
+  if (decimals) return n.toFixed(decimals);
+  if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return String(Math.round(n));
+}
+
 Pages.landing = {
   layout: 'bare',
   render: () => {
@@ -134,12 +222,29 @@ Pages.landing = {
       ['code', 'cyan', 'Code & Web', 'Production-grade sites and components scaffolded by JG Code, framework-aware.'],
       ['users', 'purple', 'Built for teams', 'Shared libraries, roles, comments and approvals — one workspace for the whole studio.'],
     ];
-    const colors = { cyan: ['rgba(6,182,212,.14)', '#67e8f9'], purple: ['rgba(139,92,246,.14)', '#c4b5fd'], pink: ['rgba(236,72,153,.12)', '#f9a8d4'], indigo: ['rgba(79,70,229,.14)', '#a5b4fc'] };
+
+    const feedCard = ([kind, src, t, sub]) => `
+      <div class="feed-card">
+        ${kind === 'video'
+          ? `<video src="${src}" autoplay muted loop playsinline></video>`
+          : `<img src="${src}" alt="${esc(t)}" loading="lazy">`}
+        <div class="feed-actions">
+          <button class="js-feed-like" data-tip="Like">${icon('heart', 14)}</button>
+          <button class="js-feed-dl" data-tip="Download">${icon('download', 14)}</button>
+          <button class="js-feed-remix" data-tip="Remix">${icon('refresh', 14)}</button>
+        </div>
+        <div class="feed-overlay"><b>${esc(t)}</b><span>${esc(sub)}</span></div>
+      </div>`;
+
     return `
     <header class="land-nav">
       ${LOGO}
       <nav>
-        <a href="#l-features">Features</a><a href="#l-showcase">Showcase</a><a href="#/app/help">Docs</a>
+        <a class="js-anchor" href="#l-features">Features</a>
+        <a class="js-anchor" href="#l-models">Models</a>
+        <a class="js-anchor" href="#l-showcase">Showcase</a>
+        <a class="js-anchor" href="#l-enterprise">Enterprise</a>
+        <a href="#/app/help">Docs</a>
       </nav>
       <div class="row" style="gap:8px">
         <a class="btn btn-ghost" href="#/login">Sign in</a>
@@ -158,20 +263,135 @@ Pages.landing = {
       <p class="muted small" style="margin-top:18px">No credit card required · 200 free credits monthly</p>
     </section>
 
-    <section class="section" id="l-showcase">
-      <div class="grid grid-4 stagger">
-        ${[
-          ['img',   'assets/showcase-1.jpg',      'Vintage keys — editorial still', 'Image Studio · GPT Image 2'],
-          ['img',   'assets/showcase-2.jpg',      'Golden hour drive',              'Image Studio · Seedream 5.0 Pro'],
-          ['img',   'assets/showcase-3.jpg',      'Sea nettle study',               'Image Studio · FLUX.2 Pro'],
-          ['video', 'assets/showcase-loop.mp4',   'Deep sea motion loop',           'Video Studio · Veo 3.1'],
-        ].map(([kind, src, t, sub]) => `
-          <div class="thumb card-hover" style="border-radius:16px">
-            ${kind === 'video'
-              ? `<video class="thumb-bg" src="${src}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>`
-              : `<img class="thumb-bg" src="${src}" alt="${t}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`}
-            <div class="thumb-overlay"><b>${t}</b><span>${sub}</span></div>
-          </div>`).join('')}
+    <!-- ============ AI Command Center ============ -->
+    <section class="cc">
+      <div class="glass cc-card">
+        <div class="cc-top">
+          <div class="cc-dots"><i></i><i></i><i></i></div>
+          <b>JACK AI Command Center</b>
+          <span style="flex:1"></span>
+          <span class="cc-live"><i></i>Live</span>
+        </div>
+        <div class="cc-body">
+          <div class="cc-left">
+            <span class="tiny" style="color:var(--text-muted)">Prompt</span>
+            <div class="cc-prompt-box" style="margin-top:8px"><span class="js-cc-prompt"></span><span class="cc-cursor"></span></div>
+            <div class="cc-chiprow">
+              <span class="chip active">${icon('wand', 13)} Cinematic</span>
+              <span class="chip">${icon('image', 13)} Golden hour</span>
+              <span class="chip">${icon('film', 13)} Camera orbit</span>
+              <span class="chip">${icon('sparkles', 13)} Hyper-real</span>
+            </div>
+            <div class="cc-ctrl-grid">
+              <div class="cc-ctrl"><label>Model</label><div class="seg"><button class="active">Auto</button><button>FLUX.2</button><button>Veo 3.1</button></div></div>
+              <div class="cc-ctrl"><label>Aspect ratio</label><div class="seg"><button>1:1</button><button class="active">16:9</button><button>9:16</button></div></div>
+              <div class="cc-ctrl"><label>Creativity — 72%</label><input type="range" class="range" value="72" style="--rv:72%" tabindex="-1"></div>
+              <div class="cc-ctrl"><label>Quality</label><div class="seg"><button>Draft</button><button class="active">Standard</button><button>Ultra</button></div></div>
+            </div>
+            <div class="row" style="gap:10px;margin-top:16px">
+              <span class="cc-seed">${icon('cpu', 14)} Seed 88214</span>
+              <span class="cc-seed">${icon('layers', 14)} Batch of 4</span>
+            </div>
+            <div class="cc-recent">
+              ${['studio-1', 'studio-2', 'studio-3', 'studio-4', 'tpl-a', 'tpl-b'].map(s => `<div class="thumb"><img class="thumb-bg" src="assets/${s}.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}
+            </div>
+          </div>
+          <div class="cc-right">
+            <span class="tiny" style="color:var(--text-muted)">AI reasoning</span>
+            <div class="reason-graph" style="margin-top:16px">
+              <div class="reason-track"><div class="reason-pulse"></div></div>
+              <div class="reason-nodes">${REASON_STEPS.map(([ic, l]) => `<div class="reason-node"><i>${icon(ic)}</i><span>${l}</span></div>`).join('')}</div>
+            </div>
+            <div class="cc-bars">
+              <div class="cc-bar-row"><div class="row-between"><span>Image rendering</span><b class="js-img-pct">—</b></div><div class="progress loop-a"><i></i></div></div>
+              <div class="cc-bar-row"><div class="row-between"><span>Video timeline</span><b class="js-vid-pct">—</b></div><div class="progress loop-b"><i></i></div></div>
+              <div class="cc-bar-row">
+                <div class="row-between"><span>GPU utilization</span><b class="js-gpu-pct">82%</b></div>
+                <div class="gpu-spark">${Array.from({ length: 18 }).map((_, i) => `<i style="animation-delay:${(i * 0.12).toFixed(2)}s"></i>`).join('')}</div>
+              </div>
+              <div class="row-between small" style="color:var(--text-muted)"><span>Queue position</span><b class="js-queue mono" style="color:var(--text-secondary)">#3 of 148</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Floating metrics ============ -->
+    <section class="metrics-strip">
+      <div class="glass">
+        ${LAND_METRICS.map(m => `<div class="metric-tile"><div class="metric-num js-metric" data-target="${m.value}" data-decimals="${m.decimals || 0}" data-suffix="${m.suffix || ''}">0</div><div class="metric-label">${m.label}</div></div>`).join('')}
+      </div>
+    </section>
+
+    <!-- ============ Trending models ============ -->
+    <section class="section" id="l-models">
+      <div class="section-head">
+        <span class="tiny" style="color:var(--accent-purple)">Trending now</span>
+        <h2>The frontier, always current.</h2>
+        <p class="text-2">The JACK AI Director routes every request across 46+ models. Here's what's leading this week.</p>
+      </div>
+      <div class="model-rail">
+        ${TREND_MODELS.map(m => `
+        <div class="card model-card js-tilt">
+          <div class="model-media">
+            ${m.media[0] === 'video'
+              ? `<video src="${m.media[1]}" autoplay muted loop playsinline></video>`
+              : `<img src="${m.media[1]}" alt="${esc(m.name)}" loading="lazy">`}
+            ${m.trending ? `<span class="badge badge-pink">${icon('trendUp')} Trending</span>` : `<span class="badge badge-muted">${m.cat}</span>`}
+            <span class="model-score">${icon('star')} ${m.score}</span>
+          </div>
+          <div class="model-body">
+            <h3 class="h3" style="font-size:16px">${m.name}</h3>
+            <p class="muted small" style="margin-bottom:10px">${m.by} · ${m.cat}</p>
+            <div class="model-stats">
+              <div class="model-stat-row"><span>Speed</span><div class="progress"><i style="width:${m.speed}%;background:${LAND_TINTS[m.tint][1]}"></i></div><b>${m.speed}</b></div>
+              <div class="model-stat-row"><span>Quality</span><div class="progress"><i style="width:${m.quality}%;background:${LAND_TINTS[m.tint][1]}"></i></div><b>${m.quality}</b></div>
+              <div class="model-stat-row"><span>Cost eff.</span><div class="progress"><i style="width:${m.cost}%;background:${LAND_TINTS[m.tint][1]}"></i></div><b>${m.cost}</b></div>
+            </div>
+            <div class="model-caps">${m.caps.map(c => `<span>${c}</span>`).join('')}</div>
+            <p class="muted small" style="margin-bottom:12px;font-style:italic">"${m.prompt}"</p>
+            <div class="row" style="gap:8px">
+              <a class="btn btn-primary btn-sm" href="#/register" style="flex:1">${icon('zap')} Generate</a>
+              <button class="btn btn-outline btn-sm js-compare">${icon('grid')} Compare</button>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <!-- ============ Model comparison ============ -->
+    <section class="section" id="l-compare">
+      <div class="section-head">
+        <span class="tiny" style="color:var(--accent-cyan)">Model comparison</span>
+        <h2>Pick with confidence.</h2>
+        <p class="text-2">A live look at how three leading image models trade off quality, speed and cost.</p>
+      </div>
+      <div class="card radar-panel" style="padding:clamp(20px,4vw,40px)">
+        <div class="radar-legend">
+          <div class="radar-legend-item"><i style="background:#22d3ee"></i><div class="col" style="gap:1px"><b>FLUX.2 Pro / Kontext</b><span>Black Forest Labs</span></div></div>
+          <div class="radar-legend-item"><i style="background:#f472b6"></i><div class="col" style="gap:1px"><b>Seedream 5.0 Pro</b><span>ByteDance</span></div></div>
+          <div class="radar-legend-item"><i style="background:#a78bfa"></i><div class="col" style="gap:1px"><b>GPT Image 2</b><span>OpenAI</span></div></div>
+          <p class="muted small mt-4">Scored across quality, speed, creativity, editing precision, cost efficiency and enterprise readiness.</p>
+        </div>
+        <div class="js-radar"></div>
+      </div>
+    </section>
+
+    <!-- ============ Interactive create pipeline ============ -->
+    <section class="section" id="l-pipeline">
+      <div class="section-head">
+        <span class="tiny" style="color:var(--accent-pink)">How it works</span>
+        <h2>One prompt. A full production pipeline.</h2>
+        <p class="text-2">Every stage runs automatically — click any step to see what happens under the hood.</p>
+      </div>
+      <div class="pipeline-rail">
+        ${PIPELINE_STAGES.map(([ic, t, d], i) => `<button class="pipeline-step ${i === 0 ? 'active' : ''}" data-desc="${esc(d)}" data-ico="${ic}"><i>${icon(ic)}</i><span>${t}</span></button>`).join('')}
+      </div>
+      <div class="card pipeline-detail">
+        <div class="row" style="gap:14px;align-items:flex-start">
+          <div class="feature-ico" style="margin:0;background:rgba(236,72,153,.14);color:#f9a8d4"><span class="js-pd-ico">${icon(PIPELINE_STAGES[0][0])}</span></div>
+          <div><h3 class="h3 js-pd-title" style="margin-bottom:4px">${PIPELINE_STAGES[0][1]}</h3><p class="text-2 small js-pd-desc">${PIPELINE_STAGES[0][2]}</p></div>
+        </div>
       </div>
     </section>
 
@@ -184,10 +404,70 @@ Pages.landing = {
       <div class="grid grid-3 stagger">
         ${feats.map(([ic, c, t, d]) => `
           <div class="card card-hover">
-            <div class="feature-ico" style="background:${colors[c][0]};color:${colors[c][1]}">${icon(ic)}</div>
+            <div class="feature-ico" style="background:${LAND_TINTS[c][0]};color:${LAND_TINTS[c][1]}">${icon(ic)}</div>
             <h3 class="h3 mb-2">${t}</h3>
             <p class="text-2 small">${d}</p>
           </div>`).join('')}
+      </div>
+    </section>
+
+    <!-- ============ Inspiration feed ============ -->
+    <section class="section" id="l-showcase">
+      <div class="section-head">
+        <span class="tiny" style="color:var(--accent-purple)">Inspiration feed</span>
+        <h2>Made by the community, minutes ago.</h2>
+        <p class="text-2">Every card is remixable — grab the prompt, the model and the settings in one click.</p>
+      </div>
+      <div class="feed-grid">${FEED_ITEMS.map(feedCard).join('')}</div>
+    </section>
+
+    <!-- ============ Global creator network ============ -->
+    <section class="section" id="l-global">
+      <div class="card globe-panel" style="padding:clamp(24px,4vw,40px)">
+        <div class="globe-stats">
+          <span class="tiny" style="color:var(--accent-cyan)">Global network</span>
+          <h2 style="font-size:clamp(22px,3vw,30px);margin:8px 0 18px">Creators, everywhere, right now.</h2>
+          <div class="globe-stat"><b>172</b><span>Countries active today</span></div>
+          <div class="globe-stat"><b>46</b><span>Models running in parallel</span></div>
+          <div class="globe-stat"><b>1.3M+</b><span>Renders completed today</span></div>
+        </div>
+        <div class="globe-visual">
+          <div class="dot-map">${HOTSPOTS.map(h => `<span class="hotspot" style="left:${h.x}%;top:${h.y}%"></span>`).join('')}</div>
+          <div class="country-ticker"><div class="country-ticker-track">${COUNTRIES.concat(COUNTRIES).map(c => `<span class="chip" style="cursor:default">${c}</span>`).join('')}</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GPU cloud ============ -->
+    <section class="section" id="l-gpu">
+      <div class="section-head">
+        <span class="tiny" style="color:var(--accent-indigo)">Under the hood</span>
+        <h2>A GPU cloud built for scale.</h2>
+        <p class="text-2">Every request is load-balanced across a global inference mesh — sub-6-second average queue time.</p>
+      </div>
+      <div class="card">
+        <div class="gpu-net">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            ${GPU_LINKS.map(([a, b]) => {
+              const A = GPU_NODES[a], B = GPU_NODES[b];
+              return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--border)" stroke-width=".4"/>
+                <circle r="1" fill="var(--accent-cyan)"><animateMotion dur="${2 + (a + b) % 3}s" repeatCount="indefinite" path="M${A.x},${A.y} L${B.x},${B.y}"/></circle>`;
+            }).join('')}
+          </svg>
+          ${GPU_NODES.map(n => `<div class="gpu-node" style="left:${n.x}%;top:${n.y}%"><i>${icon(n.ico)}</i><b>${n.label}</b><span>${n.sub}</span></div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Enterprise ============ -->
+    <section class="section" id="l-enterprise">
+      <div class="section-head">
+        <span class="tiny" style="color:var(--accent-indigo)">Enterprise</span>
+        <h2>Built for the studio floor and the boardroom.</h2>
+        <p class="text-2">Private deployment, granular controls and the compliance your legal team asks for.</p>
+      </div>
+      <div class="enterprise-grid">
+        ${ENTERPRISE_FEATURES.map(([ic, l]) => `<div class="enterprise-item"><i>${icon(ic)}</i><span>${l}</span></div>`).join('')}
       </div>
     </section>
 
@@ -201,12 +481,117 @@ Pages.landing = {
 
     <footer class="land-footer">
       <div class="col" style="gap:10px">${LOGO}<span>The AI creative ecosystem.<br>© 2026 Jackgen Inc.</span></div>
-      <div class="row" style="gap:48px;align-items:flex-start;flex-wrap:wrap">
-        <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Product</b><a href="#l-features">Features</a><a href="#/app/models">Models</a><a href="#/app/templates">Templates</a></div>
+      <div class="row" style="gap:40px;align-items:flex-start;flex-wrap:wrap">
+        <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Product</b><a class="js-anchor" href="#l-features">Features</a><a class="js-anchor" href="#l-models">Trending models</a><a href="#/app/templates">Templates</a></div>
+        <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Platform</b><a class="js-anchor" href="#l-pipeline">Create pipeline</a><a class="js-anchor" href="#l-gpu">GPU cloud</a><a class="js-anchor" href="#l-enterprise">Enterprise</a></div>
         <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Company</b><a href="#/app/community">Community</a><a href="#/app/help">Help Center</a><a href="#/landing">About</a></div>
         <div class="col" style="gap:8px"><b class="small" style="color:var(--text-secondary)">Legal</b><a href="#/app/help">Privacy</a><a href="#/app/help">Terms</a><a href="#/app/help">Licenses</a></div>
       </div>
     </footer>`;
+  },
+  mount(root) {
+    /* Typewriter prompt cycle */
+    const typeEl = $('.js-cc-prompt', root);
+    let pi = 0, ci = 0, deleting = false;
+    (function typeTick() {
+      const full = CC_PROMPTS[pi];
+      if (!deleting) {
+        ci++;
+        typeEl.textContent = full.slice(0, ci);
+        if (ci >= full.length) { deleting = true; setTimeout(typeTick, 1900); return; }
+      } else {
+        ci--;
+        typeEl.textContent = full.slice(0, ci);
+        if (ci <= 0) { deleting = false; pi = (pi + 1) % CC_PROMPTS.length; }
+      }
+      setTimeout(typeTick, deleting ? 20 : 36);
+    })();
+
+    /* Reasoning graph — sequential glow */
+    const rNodes = $$('.reason-node', root);
+    let rni = 0;
+    if (rNodes.length) {
+      rNodes[0].classList.add('active');
+      setInterval(() => {
+        rNodes[rni].classList.remove('active');
+        rni = (rni + 1) % rNodes.length;
+        rNodes[rni].classList.add('active');
+      }, 900);
+    }
+
+    /* Live-ish console numbers */
+    const gpuEl = $('.js-gpu-pct', root), queueEl = $('.js-queue', root), imgPctEl = $('.js-img-pct', root), vidPctEl = $('.js-vid-pct', root);
+    setInterval(() => {
+      if (gpuEl) gpuEl.textContent = (74 + Math.round(Math.random() * 20)) + '%';
+      if (queueEl) queueEl.textContent = `#${1 + Math.floor(Math.random() * 5)} of ${138 + Math.floor(Math.random() * 24)}`;
+    }, 1500);
+    if (imgPctEl) setInterval(() => { imgPctEl.textContent = (4 + Math.round(Math.random() * 93)) + '%'; }, 900);
+    if (vidPctEl) setInterval(() => { vidPctEl.textContent = (2 + Math.round(Math.random() * 84)) + '%'; }, 1300);
+
+    /* Floating metric counters — animate once in view */
+    const metricEls = $$('.js-metric', root);
+    if (metricEls.length) {
+      let counted = false;
+      const io = new IntersectionObserver(entries => {
+        if (counted || !entries.some(e => e.isIntersecting)) return;
+        counted = true;
+        metricEls.forEach(el => {
+          const target = parseFloat(el.dataset.target), decimals = +el.dataset.decimals, suffix = el.dataset.suffix;
+          const start = performance.now(), dur = 1400;
+          requestAnimationFrame(function step(t) {
+            const p = Math.min(1, (t - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = abbrNum(target * eased, decimals) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          });
+        });
+        io.disconnect();
+      }, { threshold: .3 });
+      io.observe($('.metrics-strip', root));
+    }
+
+    /* Model card 3D tilt */
+    $$('.js-tilt', root).forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(700px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+    $$('.js-compare', root).forEach(b => b.addEventListener('click', () => document.getElementById('l-compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+
+    /* In-page anchor nav — smooth scroll, bypass hash router */
+    $$('.js-anchor', root).forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+
+    /* Model comparison radar */
+    const radarEl = $('.js-radar', root);
+    if (radarEl) radarChart(radarEl, {
+      axes: ['Quality', 'Speed', 'Creativity', 'Editing', 'Cost Eff.', 'Enterprise'],
+      aria: 'Image model comparison radar chart',
+      series: [
+        { name: 'FLUX.2 Pro', color: '#22d3ee', values: [98, 88, 90, 96, 74, 80] },
+        { name: 'Seedream 5.0 Pro', color: '#f472b6', values: [94, 91, 86, 78, 82, 70] },
+        { name: 'GPT Image 2', color: '#a78bfa', values: [92, 85, 95, 88, 68, 90] },
+      ],
+    });
+
+    /* Pipeline stepper */
+    const steps = $$('.pipeline-step', root);
+    steps.forEach((btn, i) => btn.addEventListener('click', () => {
+      steps.forEach((s, j) => { s.classList.toggle('active', j === i); s.classList.toggle('done', j < i); });
+      $('.js-pd-ico', root).innerHTML = icon(btn.dataset.ico);
+      $('.js-pd-title', root).textContent = btn.querySelector('span').textContent;
+      $('.js-pd-desc', root).textContent = btn.dataset.desc;
+    }));
+
+    /* Inspiration feed actions */
+    $$('.js-feed-like', root).forEach(b => b.addEventListener('click', () => toast('Liked', 'Added to your favorites.', 'info')));
+    $$('.js-feed-dl', root).forEach(b => b.addEventListener('click', () => toast('Download started', 'Full-resolution file is on its way.')));
+    $$('.js-feed-remix', root).forEach(b => b.addEventListener('click', () => { toast('Remix started', 'Prompt and settings copied to Image Studio.', 'info'); navigate('#/register'); }));
   },
 };
 

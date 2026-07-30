@@ -405,3 +405,35 @@ function barChart(el, cfg) {
   });
   svg.addEventListener('mouseleave', () => { hideTip(); $$('.js-bar', svg).forEach(x => x.style.opacity = '1'); });
 }
+
+/* Radar/spider chart — N axes, multiple overlaid series (values 0-100) */
+function radarChart(el, cfg) {
+  const size = 320, cx = size / 2, cy = size / 2, r = size / 2 - 46;
+  const axes = cfg.axes, n = axes.length;
+  const angle = i => -Math.PI / 2 + (i / n) * Math.PI * 2;
+  const pt = (i, v) => [cx + Math.cos(angle(i)) * r * (v / 100), cy + Math.sin(angle(i)) * r * (v / 100)];
+
+  let rings = '';
+  [.25, .5, .75, 1].forEach(f => {
+    const pts = axes.map((_, i) => pt(i, f * 100).join(',')).join(' ');
+    rings += `<polygon points="${pts}" fill="none" stroke="var(--chart-grid)" stroke-width="1"/>`;
+  });
+  let spokes = '', labels = '';
+  axes.forEach((a, i) => {
+    const [x, y] = pt(i, 100);
+    spokes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--chart-axis)" stroke-width="1"/>`;
+    const [lx, ly] = pt(i, 118);
+    labels += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--text-muted)">${esc(a)}</text>`;
+  });
+  let shapes = '';
+  cfg.series.forEach(s => {
+    const pts = s.values.map((v, i) => pt(i, v).join(',')).join(' ');
+    shapes += `<polygon points="${pts}" fill="${s.color}" fill-opacity=".14" stroke="${s.color}" stroke-width="2"/>`;
+    s.values.forEach((v, i) => {
+      const [x, y] = pt(i, v);
+      shapes += `<circle cx="${x}" cy="${y}" r="3" fill="${s.color}"/>`;
+    });
+  });
+
+  el.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${size} ${size}" style="width:100%;height:auto;overflow:visible" role="img" aria-label="${esc(cfg.aria || 'Radar chart')}">${rings}${spokes}${shapes}${labels}</svg>`;
+}
